@@ -16,6 +16,10 @@ export class Scene {
                 this.showingResult = false;
                 this.resultColor = null;
 
+                // Position smoothing for stable tracking
+                this.POSITION_SMOOTHING = 0.3; // Lower = smoother, higher = more responsive
+                this.smoothedNoseY = null;
+
                 // Setup Renderer
                 this.renderer = new THREE.WebGLRenderer({
                         canvas: this.canvas,
@@ -371,7 +375,16 @@ export class Scene {
                 // Wheel covers face centered on nose tip
                 // Z position ensures it's in front of the face
                 const wheelZ = 1.2; // Slightly in front for depth effect
-                this.wheelSprite.position.set(0, noseY, wheelZ);
+
+                // Apply position smoothing to reduce jitter
+                if (this.smoothedNoseY === null) {
+                        this.smoothedNoseY = noseY;
+                } else {
+                        this.smoothedNoseY = this.smoothedNoseY + (noseY - this.smoothedNoseY) * this.POSITION_SMOOTHING;
+                }
+                const smoothedY = this.smoothedNoseY;
+
+                this.wheelSprite.position.set(0, smoothedY, wheelZ);
 
                 // Text positioned below the wheel (wheel radius + spacing)
                 // Wheel sprite radius is 2.75 in world units
@@ -379,7 +392,7 @@ export class Scene {
                 const textSpacing = wheelRadius + faceWidth * 0.3;
 
                 // Don't force text visible - let hideText/showText control visibility
-                this.textSprite.position.set(0, noseY - textSpacing, wheelZ);
+                this.textSprite.position.set(0, smoothedY - textSpacing, wheelZ);
         }
 
         render() {

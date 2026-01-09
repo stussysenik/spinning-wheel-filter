@@ -70,8 +70,11 @@ async function main() {
         const video = document.getElementById("webcam");
         const canvas = document.getElementById("output_canvas");
         const recordBtn = document.getElementById("record-btn");
+        const loadingScreen = document.getElementById("loading-screen");
+        const loadingText = loadingScreen?.querySelector(".loading-text");
 
         // 1. Setup Camera
+        if (loadingText) loadingText.textContent = "Accessing camera...";
         const stream = await navigator.mediaDevices.getUserMedia({
                 video: {
                         facingMode: "user",
@@ -89,6 +92,7 @@ async function main() {
         await video.play();
 
         // 2. Setup Modules
+        if (loadingText) loadingText.textContent = "Loading face tracker...";
         const faceTracker = new FaceTracker();
         await faceTracker.init();
 
@@ -96,6 +100,13 @@ async function main() {
         const nodDetector = new NodDetector();
         const recorder = new Recorder(canvas, stream);
         const audio = new AudioController();
+
+        // Hide loading screen with fade
+        if (loadingScreen) {
+                loadingScreen.classList.add("hidden");
+                // Remove from DOM after transition
+                setTimeout(() => loadingScreen.remove(), 400);
+        }
 
         // 3. UI logic
         recordBtn.addEventListener("click", () => {

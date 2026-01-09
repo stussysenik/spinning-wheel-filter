@@ -24,6 +24,7 @@ export class FaceTracker {
                                 outputFacialTransformationMatrixes: true,
                                 runningMode: "VIDEO",
                                 numFaces: 1,
+                                smoothLandmarks: true, // Enable temporal smoothing for more stable tracking
                         },
                 );
                 this.isLoaded = true;
