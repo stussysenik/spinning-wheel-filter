@@ -2,6 +2,9 @@
 
 # Spinning Wheel Filter
 
+![Demo](demo.gif)
+
+
 a "fork" of bboy-filter but just make it work with a spinning wheel
 
 ![JavaScript](https://img.shields.io/badge/JavaScript-F7DF1E?style=flat-square&logo=javascript&logoColor=white)
